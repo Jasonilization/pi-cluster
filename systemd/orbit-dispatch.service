@@ -1,0 +1,12 @@
+[Unit]
+Description=Project Orbit dispatch
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=jason
+Group=jason
+WorkingDirectory=/opt/pi-cluster
+Environment=ORBIT_ROOT=/srv/nas/orbit
+ExecStart=/opt/orbit-venv/bin/python -m orbit dispatch

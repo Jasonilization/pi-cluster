@@ -1,0 +1,32 @@
+# Move these lines when you swap a dongle or camera. Hostnames stay Greek.
+# Status 5 Dec 2026: no Pi reachable; all placements and media remain unverified.
+#
+# role     host
+# nas      pi-alpha     128GB SSD: OS/app/netboot/container state (assumed, not verified).
+#                      Hitachi 250GB HDD: bulk only at /srv/nas. Never OS/netboot,
+#                      ATLAS DB, container/Kubernetes/etcd state.
+# sdr      pi-beta      One RTL-SDR shared by satellite, receive-only 87.5-108MHz FM,
+#                      and planned storm impulses near 30MHz; one SDR lock, no overlap.
+#                      Planned local 3.5mm speaker output. Pi 4 jack has no mic input.
+#                      Storm/flash correlation is observation, never prediction or an
+#                      official-warning substitute. FM/storm/audio are not installed.
+# cam-a    pi-gamma
+# cam-b    pi-delta
+# dns      pi-epsilon   Pi-hole. DHCP stays on the router.
+# spare    pi-zeta      AdGuard Home, plus timelapse
+# atlas    pi-eta       ATLAS control plane. Own boot media. Prefer the Pi 5 after inspection.
+# hosting  pi-theta     Sites, apps, APIs. Own boot media.
+# compute  pi-iota      Job workers and builds. Own boot media.
+#
+# K3s is optional/later on eta/theta/iota only after confirmed suitable SSD/local media.
+# Never move Orbit, capture, DNS, or Samba services into it.
+# Default cameras: periodic stills, no 24/7 original video. Retention/quotas required.
+# Backups require a different physical device; neither alpha disk is a backup.
+#
+# Project Orbit uses those same hosts:
+# archive, scheduler, dashboard, agents   pi-alpha
+# RTL-SDR and SatDump                     pi-beta
+# camera                                  pi-gamma
+# camera                                  pi-delta
+# no Orbit services                       pi-epsilon
+# timelapse processing and AdGuard Home   pi-zeta

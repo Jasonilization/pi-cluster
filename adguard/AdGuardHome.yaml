@@ -1,0 +1,91 @@
+# AdGuard Home on pi-zeta. The installer replaces __BCRYPT__ on the Pi.
+# Web UI is port 3000. DNS is port 53. DHCP stays off; the router keeps that job.
+# Checked with AdGuard Home v0.107.80 --check-config (schema 34).
+
+http:
+  address: 0.0.0.0:3000
+  session_ttl: 720h
+  pprof:
+    enabled: false
+    port: 6060
+users:
+  - name: jason
+    password: __BCRYPT__
+dns:
+  bind_hosts:
+    - 0.0.0.0
+  port: 53
+  upstream_dns:
+    - 1.1.1.1
+    - 1.0.0.1
+    - 9.9.9.9
+  bootstrap_dns:
+    - 1.1.1.1
+    - 9.9.9.9
+  cache_enabled: true
+  cache_size: 4194304
+filtering:
+  filtering_enabled: true
+  parental_enabled: false
+  safebrowsing_enabled: false
+  protection_enabled: true
+  blocked_services:
+    schedule:
+      time_zone: Local
+    ids: []
+  filters_update_interval: 24
+filters:
+  - enabled: true
+    url: https://adguardteam.github.io/HostlistsRegistry/assets/filter_1.txt
+    name: AdGuard DNS filter
+    id: 1
+  - enabled: true
+    url: https://adguardteam.github.io/HostlistsRegistry/assets/filter_48.txt
+    name: HaGeZi Pro
+    id: 48
+  - enabled: true
+    url: https://adguardteam.github.io/HostlistsRegistry/assets/filter_44.txt
+    name: HaGeZi Threat Intelligence Feeds
+    id: 44
+  - enabled: true
+    url: https://adguardteam.github.io/HostlistsRegistry/assets/filter_5.txt
+    name: OISD Blocklist Small
+    id: 5
+  - enabled: true
+    url: https://adguardteam.github.io/HostlistsRegistry/assets/filter_3.txt
+    name: Peter Lowe
+    id: 3
+  - enabled: true
+    url: https://adguardteam.github.io/HostlistsRegistry/assets/filter_30.txt
+    name: Phishing URL Blocklist
+    id: 30
+dhcp:
+  enabled: false
+  interface_name: ""
+  local_domain_name: lan
+schema_version: 34
+tls:
+  enabled: false
+user_rules: []
+querylog:
+  enabled: true
+  file_enabled: true
+  interval: 90d
+  size_memory: 1000
+  ignored: []
+statistics:
+  enabled: true
+  interval: 1d
+  ignored: []
+os:
+  group: ""
+  user: ""
+  rlimit_nofile: 0
+log:
+  file: ""
+  max_backups: 0
+  max_size: 100
+  max_age: 3
+  compress: false
+  local_time: false
+  verbose: false

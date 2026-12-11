@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install Python packages
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-atlas.txt -r requirements.txt
+      - name: Python tests
+        run: python -m unittest discover -s tests -p "test_*.py"
+      - name: Build web UI
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+      - name: Installer dry run
+        run: python tools/atlas_setup.py --yes --dry-run --skip-deps --skip-build --skip-smoke --port 8899
+      - name: Installer prerequisite check
+        run: python tools/atlas_setup.py --check
+
+  launcher:
+    name: build atlas-setup.exe
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - name: Cross-compile Windows launcher
+        run: |
+          GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o atlas-setup.exe tools/launcher/main.go
+          file atlas-setup.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-setup-exe
+          path: atlas-setup.exe

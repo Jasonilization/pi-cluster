@@ -1,0 +1,25 @@
+# Stable names. These never change. Roles move.
+#
+# Tape the Greek letter on the case before first boot.
+# serial = last 8 hex digits from /proc/cpuinfo
+# mac    = ethtool -P eth0
+#
+# Discovery 29 Nov 2026 06:47 +07: alpha did not answer. Hitachi was not on the Mac.
+# One non-cluster LAN device answered ping and refused SSH. (Addresses/MACs from sweeps stay in local notes only, not this public repo.)
+# Checks 5 Dec 2026: no Pi was reachable. No new hardware verification was possible.
+# Target storage is not fact yet: no SSD/HDD imaging, attachment, mount, or health is confirmed.
+#
+# name       serial    mac                  notes
+# pi-alpha   ________  ________________     Target: 128GB SSD OS/app/netboot/container state;
+#                                           Hitachi 250GB HDD bulk only at /srv/nas; TFTP/NFS
+#                                           roots on SSD. Alpha assignment and both disks unverified.
+# pi-beta    ________  ________________     Target: netboot from alpha SSD. One RTL-SDR and local
+#                                           3.5mm speaker output planned; hardware not verified.
+# pi-gamma   ________  ________________     Target: netboot from alpha SSD.
+# pi-delta   ________  ________________     Target: netboot from alpha SSD.
+# pi-epsilon ________  ________________     Target: netboot from alpha SSD.
+# pi-zeta    ________  ________________     Target: netboot from alpha SSD.
+# pi-eta     ________  ________________     ATLAS control plane. Own boot media. Not seen;
+#                                           media type/capacity and K3s suitability unverified.
+# pi-theta   ________  ________________     Hosting. Own boot media. Not seen; media unverified.
+# pi-iota    ________  ________________     Compute. Own boot media. Not seen; media unverified.

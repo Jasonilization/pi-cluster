@@ -1,0 +1,10 @@
+# Pi-hole on pi-epsilon. One URL per line. The installer keeps this file and runs gravity.
+# Ads, trackers, malware, and phishing. Not the fakenews, gambling, or porn lists.
+# OISD big is not included.
+
+https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts
+https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.txt
+https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/tif.txt
+https://small.oisd.nl/domainswild
+https://adguardteam.github.io/HostlistsRegistry/assets/filter_3.txt
+https://adguardteam.github.io/HostlistsRegistry/assets/filter_30.txt

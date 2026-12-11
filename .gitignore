@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+var/
+web/node_modules/
+web/dist/
+web/public/mine/
+.cursor/
+atlas-setup.exe
+start-atlas.sh
+start-atlas.ps1
+start-atlas.bat
+start-agent.sh
+start-agent.ps1
+start-agent.bat
+register-atlas-service.ps1
+.env

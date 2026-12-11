@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ATLAS Control — UI gallery</title>
+  <style>
+    :root{color-scheme:dark;font-family:system-ui,sans-serif;background:#080b0e;color:#edf3ef}*{box-sizing:border-box}body{max-width:1500px;margin:auto;padding:32px}h1{margin-bottom:8px}h2{margin-top:42px;color:#79e2b3}p,li{color:#a8b4ae;line-height:1.6}.warning{padding:16px 18px;border:1px solid #735c35;border-radius:12px;background:#211b11;color:#f2bd72}.sheets{display:grid;gap:20px}.sheets img{width:100%;height:auto;border:1px solid #26332d;border-radius:12px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}.card{display:block;color:inherit;text-decoration:none;border:1px solid #26332d;border-radius:12px;overflow:hidden;background:#12171b}.card:hover{border-color:#79e2b3}.card img{display:block;width:100%;height:210px;object-fit:cover;object-position:top;background:#080b0e}.card span{display:block;padding:12px 14px}.mobile-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}.mobile-grid .card img{height:390px}.fixture{color:#f2bd72}a{color:#79e2b3}footer{margin:40px 0;color:#8d9994}
+  </style>
+</head>
+<body>
+  <h1>ATLAS Control — complete UI gallery</h1>
+  <p>Captured locally on 9 December 2026 from the production frontend and real ATLAS API. <a href="FEATURES.md">Feature and implementation guide</a>.</p>
+  <p class="warning"><strong>Verification boundary:</strong> all standard pages show a fresh, empty control plane with nine offline nodes. No Pi, disk, SDR, audio, camera, satellite capture, or compute deployment is claimed. The two <code>FIXTURE</code> captures demonstrate charts and the work-plan review interface with explicitly labeled temporary local fixtures; they do not represent Pi telemetry or a hosted NVIDIA response. All fixture state and credentials were deleted after capture.</p>
+  <h2>Contact sheets</h2>
+  <div class="sheets">
+    <a href="desktop-contact-sheet.png"><img src="desktop-contact-sheet.png" alt="Contact sheet of every desktop page"></a>
+    <a href="mobile-contact-sheet.png"><img src="mobile-contact-sheet.png" alt="Contact sheet of every mobile page"></a>
+    <a href="states-contact-sheet.png"><img src="states-contact-sheet.png" alt="Contact sheet of interaction states"></a>
+  </div>
+  <h2>Desktop — full-resolution pages</h2>
+  <div class="grid">
+    <a class="card" href="desktop/01-login.png"><img loading="lazy" src="desktop/01-login.png" alt="Login"><span>01 · Login</span></a>
+    <a class="card" href="desktop/02-overview.png"><img loading="lazy" src="desktop/02-overview.png" alt="Overview"><span>02 · Overview and nine-node topology</span></a>
+    <a class="card" href="desktop/03-nodes.png"><img loading="lazy" src="desktop/03-nodes.png" alt="Nodes"><span>03 · Node inventory and filtering</span></a>
+    <a class="card" href="desktop/04-node-alpha.png"><img loading="lazy" src="desktop/04-node-alpha.png" alt="Alpha node detail"><span>04 · Alpha node detail, offline charts and inventory</span></a>
+    <a class="card" href="desktop/05-network.png"><img loading="lazy" src="desktop/05-network.png" alt="Network"><span>05 · Network, DNS and interfaces</span></a>
+    <a class="card" href="desktop/06-hosting.png"><img loading="lazy" src="desktop/06-hosting.png" alt="Hosting"><span>06 · Hosting, backend not implemented</span></a>
+    <a class="card" href="desktop/07-services.png"><img loading="lazy" src="desktop/07-services.png" alt="Services"><span>07 · Native services and disabled restart controls</span></a>
+    <a class="card" href="desktop/08-storage.png"><img loading="lazy" src="desktop/08-storage.png" alt="Storage"><span>08 · SSD/HDD storage contract and reports</span></a>
+    <a class="card" href="desktop/09-scientific.png"><img loading="lazy" src="desktop/09-scientific.png" alt="Scientific"><span>09 · Orbit archive and receive-only RF observations</span></a>
+    <a class="card" href="desktop/10-compute.png"><img loading="lazy" src="desktop/10-compute.png" alt="Compute"><span>10 · Bounded Python queue, no worker claimed</span></a>
+    <a class="card" href="desktop/11-terminal.png"><img loading="lazy" src="desktop/11-terminal.png" alt="Terminal"><span>11 · Terminal refused and disabled</span></a>
+    <a class="card" href="desktop/12-activity.png"><img loading="lazy" src="desktop/12-activity.png" alt="Activity"><span>12 · Persisted activity record</span></a>
+    <a class="card" href="desktop/13-settings.png"><img loading="lazy" src="desktop/13-settings.png" alt="Settings"><span>13 · Non-secret settings and security information</span></a>
+  </div>
+  <h2>Mobile — every page at 390 px</h2>
+  <div class="grid mobile-grid">
+    <a class="card" href="mobile/01-login.png"><img loading="lazy" src="mobile/01-login.png" alt="Mobile login"><span>01 · Login</span></a>
+    <a class="card" href="mobile/02-overview.png"><img loading="lazy" src="mobile/02-overview.png" alt="Mobile overview"><span>02 · Overview</span></a>
+    <a class="card" href="mobile/03-nodes.png"><img loading="lazy" src="mobile/03-nodes.png" alt="Mobile nodes"><span>03 · Nodes</span></a>
+    <a class="card" href="mobile/04-node-alpha.png"><img loading="lazy" src="mobile/04-node-alpha.png" alt="Mobile node detail"><span>04 · Node detail</span></a>
+    <a class="card" href="mobile/05-network.png"><img loading="lazy" src="mobile/05-network.png" alt="Mobile network"><span>05 · Network</span></a>
+    <a class="card" href="mobile/06-hosting.png"><img loading="lazy" src="mobile/06-hosting.png" alt="Mobile hosting"><span>06 · Hosting</span></a>
+    <a class="card" href="mobile/07-services.png"><img loading="lazy" src="mobile/07-services.png" alt="Mobile services"><span>07 · Services</span></a>
+    <a class="card" href="mobile/08-storage.png"><img loading="lazy" src="mobile/08-storage.png" alt="Mobile storage"><span>08 · Storage</span></a>
+    <a class="card" href="mobile/09-scientific.png"><img loading="lazy" src="mobile/09-scientific.png" alt="Mobile scientific"><span>09 · Scientific</span></a>
+    <a class="card" href="mobile/10-compute.png"><img loading="lazy" src="mobile/10-compute.png" alt="Mobile compute"><span>10 · Compute</span></a>
+    <a class="card" href="mobile/11-terminal.png"><img loading="lazy" src="mobile/11-terminal.png" alt="Mobile terminal"><span>11 · Terminal</span></a>
+    <a class="card" href="mobile/12-activity.png"><img loading="lazy" src="mobile/12-activity.png" alt="Mobile activity"><span>12 · Activity</span></a>
+    <a class="card" href="mobile/13-settings.png"><img loading="lazy" src="mobile/13-settings.png" alt="Mobile settings"><span>13 · Settings</span></a>
+  </div>
+  <h2>Interaction states</h2>
+  <div class="grid">
+    <a class="card" href="desktop/states/login-refused.png"><img loading="lazy" src="desktop/states/login-refused.png" alt="Rejected login"><span>Rejected login</span></a>
+    <a class="card" href="desktop/states/loading.png"><img loading="lazy" src="desktop/states/loading.png" alt="Loading state"><span>Loading state</span></a>
+    <a class="card" href="desktop/states/error.png"><img loading="lazy" src="desktop/states/error.png" alt="API error state"><span>API error state</span></a>
+    <a class="card" href="desktop/states/summary.png"><img loading="lazy" src="desktop/states/summary.png" alt="Deterministic summary"><span>Deterministic activity summary</span></a>
+    <a class="card" href="desktop/states/compute-queued.png"><img loading="lazy" src="desktop/states/compute-queued.png" alt="Queued compute record"><span>Queued job and empty logs; not executed</span></a>
+    <a class="card" href="desktop/states/radio-validation.png"><img loading="lazy" src="desktop/states/radio-validation.png" alt="Radio validation"><span>FM range validation and unavailable receiver controls</span></a>
+    <a class="card" href="desktop/states/node-charts-FIXTURE.png"><img loading="lazy" src="desktop/states/node-charts-FIXTURE.png" alt="Chart demonstration using fixture data"><span class="fixture">FIXTURE ONLY · Historical chart demonstration</span></a>
+    <a class="card" href="desktop/states/work-plan-FIXTURE.png"><img loading="lazy" src="desktop/states/work-plan-FIXTURE.png" alt="Work plan review using a browser fixture"><span class="fixture">FIXTURE ONLY · AI work-plan review and approval</span></a>
+  </div>
+  <footer>34 browser captures plus three contact sheets. No wallpaper images are included in this gallery or repo; captures use the plain default ambience. Captured without external requests, JavaScript errors, or horizontal page overflow. No credentials are present in these images.</footer>
+</body>
+</html>

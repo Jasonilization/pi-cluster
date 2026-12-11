@@ -1,0 +1,33 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - name: Build Windows launcher
+        run: |
+          GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o atlas-setup.exe tools/launcher/main.go
+          file atlas-setup.exe
+      - name: Package source installers
+        run: |
+          mkdir -p dist-package
+          cp -r install.sh install.ps1 install.bat docs/INSTALL.md tools/atlas_setup.py atlas-setup.exe dist-package/
+          (cd dist-package && zip -r ../atlas-installers-${{ github.ref_name }}.zip .)
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            atlas-setup.exe
+            atlas-installers-${{ github.ref_name }}.zip
+          generate_release_notes: true

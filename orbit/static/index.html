@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Orbit</title>
+<style>
+  :root {
+    --bg: #10140f;
+    --panel: #1a2218;
+    --ink: #d7e0cf;
+    --dim: #8ea08a;
+    --amber: #e0a45a;
+    --green: #8fbf7a;
+    --red: #d47a6a;
+    --line: #2c3828;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 14px/1.45 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 22px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  h1 { margin: 0; font-size: 18px; letter-spacing: 0.18em; font-weight: 600; }
+  h1 span { color: var(--amber); }
+  .sub { color: var(--dim); margin-top: 4px; }
+  main { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); min-height: calc(100vh - 72px); }
+  section { min-width: 0; padding: 16px 18px; border-right: 1px solid var(--line); }
+  section:last-child { border-right: 0; }
+  h2 { margin: 0 0 10px; font-size: 12px; letter-spacing: 0.14em; color: var(--amber); font-weight: 600; }
+  .pass, .node, .obs { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .k { color: var(--dim); }
+  .ok { color: var(--green); }
+  .bad { color: var(--red); }
+  .wait { color: var(--amber); }
+  img.preview { width: 100%; background: #000; border: 1px solid var(--line); }
+  .empty { color: var(--dim); padding: 24px 0; }
+  label { color: var(--dim); display: block; margin: 8px 0 4px; }
+  select { width: 100%; background: var(--panel); color: var(--ink); border: 1px solid var(--line); padding: 6px; }
+  @media (max-width: 860px) { section { border-right: 0; border-bottom: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>PROJECT <span>ORBIT</span></h1>
+    <div class="sub" id="site">ground station</div>
+  </div>
+  <div class="sub" id="clock"></div>
+</header>
+<main>
+  <section>
+    <h2>PASSES</h2>
+    <div id="passes"></div>
+  </section>
+  <section>
+    <h2>ARCHIVE</h2>
+    <label>Satellite</label>
+    <select id="sat"></select>
+    <label>Status</label>
+    <select id="st">
+      <option value="">any recorded status</option>
+      <option>decoded</option>
+      <option>decode_failed</option>
+      <option>capture_failed</option>
+      <option>hardware_unavailable</option>
+      <option>captured</option>
+    </select>
+    <div id="product"></div>
+    <div id="obs"></div>
+  </section>
+  <section>
+    <h2>STATION</h2>
+    <div id="station"></div>
+    <h2 style="margin-top:18px">AGENTS</h2>
+    <div id="agents"></div>
+  </section>
+</main>
+<script>
+const clock = document.getElementById("clock");
+setInterval(() => { clock.textContent = new Date().toISOString().slice(0, 19) + "Z"; }, 1000);
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+}
+function cls(status) {
+  if (status === "decoded" || status === "captured" || status === "scheduled") return "ok";
+  if (status === "hardware_unavailable" || status === "missed" || status === "capture_failed" || status === "decode_failed") return "bad";
+  return "wait";
+}
+async function load() {
+  const sat = document.getElementById("sat").value;
+  const st = document.getElementById("st").value;
+  const query = new URLSearchParams();
+  if (sat) query.set("satellite", sat);
+  if (st) query.set("status", st);
+  const data = await (await fetch("/api/status?" + query.toString())).json();
+  const obs = data.observer;
+  document.getElementById("site").textContent =
+    obs.name + (obs.approximate ? " · coordinates are approximate" : "");
+  const select = document.getElementById("sat");
+  if (select.options.length === 0) {
+    select.innerHTML = '<option value="">all targets</option>' +
+      data.satellites.map(item => `<option>${esc(item.name)}</option>`).join("");
+  }
+  document.getElementById("passes").innerHTML = data.passes.length
+    ? data.passes.map(item => `<div class="pass"><div>${esc(item.name)}</div><div class="k">AOS ${esc(item.aos)}</div><div class="k">LOS ${esc(item.los)}</div><div class="${cls(item.status)}">${esc(item.status)} · max el ${Number(item.max_el).toFixed(1)}°</div></div>`).join("")
+    : '<div class="empty">No passes stored. The scheduler has not written a TLE plan yet.</div>';
+  const latest = data.observations.find(item => item.preview_path || item.image_path);
+  document.getElementById("product").innerHTML = latest
+    ? `<img class="preview" alt="preview of observation ${latest.id}" src="/media/${latest.preview_path ? "preview" : "image"}/${latest.id}">`
+    : '<div class="empty">No decoded image is in the archive.</div>';
+  document.getElementById("obs").innerHTML = data.observations.map(item =>
+    `<div class="obs"><div>${esc(item.name || item.kind)} <span class="${cls(item.status)}">${esc(item.status)}</span></div><div class="k">${esc(item.started_at)}</div></div>`
+  ).join("") || '<div class="empty">The observation table is empty.</div>';
+  const nodeHtml = data.nodes.length
+    ? data.nodes.map(item => {
+        const cpu = item.payload.cpu_count;
+        const temp = item.payload.temperature_c;
+        return `<div class="node"><div>${esc(item.name)}</div><div class="k">seen ${esc(item.seen_at)}</div><div class="k">cpu ${cpu ?? "no sample"} · temp ${temp ?? "no sample"}</div><div class="k">sdr ${item.payload.sdr && item.payload.sdr.present ? "detected" : "not detected"}</div></div>`;
+      }).join("")
+    : '<div class="empty">No Pi has published a heartbeat.</div>';
+  document.getElementById("station").innerHTML =
+    `<div class="node">SDR lock file ${data.sdr_lock_present ? "present" : "absent"}</div>` + nodeHtml;
+  document.getElementById("agents").innerHTML = data.proposals.length
+    ? data.proposals.map(item => `<div class="obs"><div>${esc(item.agent)}</div><div>${esc(item.title)}</div><div class="k">${esc(item.status)}</div></div>`).join("")
+    : '<div class="empty">No agent proposals. Daily operation does not depend on the NIM endpoint.</div>';
+}
+document.getElementById("sat").addEventListener("change", load);
+document.getElementById("st").addEventListener("change", load);
+load();
+setInterval(load, 15000);
+</script>
+</body>
+</html>

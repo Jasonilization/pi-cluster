@@ -1,0 +1,67 @@
+{
+  "station_name": "Project Orbit",
+  "observer": {
+    "name": "bangkok-28f",
+    "lat": 13.7563,
+    "lon": 100.5018,
+    "alt_m": 100,
+    "approximate": true,
+    "timezone": "Asia/Bangkok"
+  },
+  "min_elevation_deg": 20,
+  "plan_hours": 36,
+  "step_seconds": 30,
+  "capture_lead_seconds": 90,
+  "sample_rate": 1024000,
+  "gain_db": 32.8,
+  "bias_tee": false,
+  "dashboard_host": "0.0.0.0",
+  "dashboard_port": 8088,
+  "camera_interval_seconds": 300,
+  "iq_hold_days_after_decode": 7,
+  "nim": {
+    "base_url": "https://integrate.api.nvidia.com/v1",
+    "analysis_model": "moonshotai/kimi-k3.1-pro",
+    "vision_model": null,
+    "key_file": "/etc/orbit/nim.key"
+  },
+  "roles": {
+    "pi-alpha": ["archive", "scheduler", "dashboard", "agents"],
+    "pi-nas": ["archive", "scheduler", "dashboard", "agents"],
+    "pi-beta": ["sdr"],
+    "pi-gamma": ["camera"],
+    "pi-delta": ["camera"],
+    "pi-epsilon": [],
+    "pi-zeta": ["process"]
+  },
+  "satellites": [
+    {
+      "name": "METEOR-M2 3",
+      "norad": 57166,
+      "frequency_hz": 137900000,
+      "pipeline": "meteor_m2-x_lrpt",
+      "satellite_number": "M2-3",
+      "priority": 80,
+      "notes": "LRPT 72k at 137.9 MHz. A 137 MHz V-dipole can receive this. 137.1 MHz is the other published channel and is not the default."
+    },
+    {
+      "name": "METEOR-M2 4",
+      "norad": 59051,
+      "frequency_hz": 137900000,
+      "pipeline": "meteor_m2-x_lrpt",
+      "satellite_number": "M2-4",
+      "priority": 100,
+      "notes": "Primary LRPT target. Same frequency as M2-3, so the one RTL-SDR records one of them at a time."
+    }
+  ],
+  "excluded": [
+    {
+      "name": "NOAA APT",
+      "reason": "NOAA-15, NOAA-18, and NOAA-19 APT are decommissioned. They are not scheduled."
+    },
+    {
+      "name": "L-band HRPT",
+      "reason": "Meteor and Metop HRPT are near 1.7 GHz. The V-dipole is cut for 137 MHz, so those downlinks are not scheduled."
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "nvidia-step/moonshotai/kimi-k3.1-pro",
+  "provider": {
+    "nvidia-step": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "NVIDIA NIM",
+      "options": {
+        "baseURL": "https://integrate.api.nvidia.com/v1",
+        "apiKey": "{env:NVIDIA_API_KEY}"
+      },
+      "models": {
+        "stepfun-ai/step-5-preview": {
+          "name": "Step 5 Preview"
+        },
+        "moonshotai/kimi-k3.1-pro": {
+          "name": "Kimi K3.1 Pro"
+        }
+      }
+    }
+  },
+  "permission": {
+    "edit": {
+      "*": "ask",
+      "/etc/exports": "deny",
+      "/etc/fstab": "deny",
+      "/etc/hostname": "deny",
+      "/etc/hosts": "deny",
+      "/etc/dnsmasq.conf": "deny",
+      "/etc/dnsmasq.d/**": "deny",
+      "/etc/systemd/system/**": "deny",
+      "/boot/**": "deny",
+      "/tftpboot/**": "deny",
+      "/nfs/**": "deny",
+      "/etc/pihole/**": "deny",
+      "/etc/samba/**": "deny",
+      "/opt/AdGuardHome/**": "deny",
+      "/srv/nas/orbit/**": "deny"
+    },
+    "bash": {
+      "*": "ask",
+      "reboot*": "deny",
+      "shutdown*": "deny",
+      "poweroff*": "deny",
+      "halt*": "deny",
+      "systemctl reboot*": "deny",
+      "systemctl poweroff*": "deny",
+      "systemctl halt*": "deny",
+      "systemctl stop*": "deny",
+      "systemctl disable*": "deny",
+      "systemctl mask*": "deny",
+      "mkfs*": "deny",
+      "dd *": "deny",
+      "exportfs*": "deny",
+      "rm -rf /*": "deny",
+      "rm -rf /nfs*": "deny",
+      "rm -rf /srv*": "deny",
+      "rm -rf /boot*": "deny"
+    },
+    "external_directory": "ask",
+    "webfetch": "ask"
+  }
+}
