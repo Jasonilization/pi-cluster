@@ -324,14 +324,23 @@ class ComputeWorker:
         with running.output_lock:
             output = bytes(running.output)
             truncated = running.output_truncated
+        # The child has its own SIGALRM/SIGXCPU backstop that can fire at the
+        # deadline before the parent's poll notices — classify those deaths as
+        # timeouts too, or the log depends on a platform timing race.
+        timeout_signals = {
+            -signum
+            for signum in (getattr(signal, "SIGALRM", None), getattr(signal, "SIGXCPU", None))
+            if signum is not None
+        }
+        timed_out = running.timed_out or returncode in timeout_signals
         note = None
         if running.aborted:
             note = "Worker closed before the job finished."
-        elif running.timed_out:
+        elif timed_out:
             note = f"Job exceeded its {running.job['timeout_seconds']}-second time limit."
         elif returncode != 0:
             note = f"Job exited with status {returncode}."
-        succeeded = returncode == 0 and not running.timed_out and not running.aborted
+        succeeded = returncode == 0 and not timed_out and not running.aborted
         result = self._read_result(running.result_path) if succeeded else None
         self._pending_completion = {
             "id": running.job["id"],
@@ -349,6 +358,9 @@ class ComputeWorker:
                 running.timed_out = True
                 self._kill_session(running)
             return
+
+        if self._monotonic() >= running.deadline:
+            running.timed_out = True
 
         # Reap any descendants left in the job's private session, then allow the
         # reader to observe EOF without making poll() wait on the subprocess.
